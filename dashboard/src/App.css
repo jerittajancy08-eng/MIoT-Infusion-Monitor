@@ -1,0 +1,276 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #e8f0f5;
+  color: #172f40;
+}
+
+.dashboard {
+  min-height: 100vh;
+  padding: 28px 36px;
+}
+
+/* Navy header */
+
+.topbar {
+  height: 55px;
+  background: #102f3e;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-radius: 9px 9px 0 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 25px;
+  height: 25px;
+  background: #65dfbd;
+  color: #103444;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.brand h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.simulation-label {
+  font-size: 13px;
+  color: #d2e0e6;
+}
+
+/* Main monitor panel */
+
+.monitor-panel {
+  background: #f7f9fb;
+  border: 1px solid #b8ccd9;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 18px 20px 24px;
+  min-height: 280px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.panel-heading h2 {
+  font-size: 25px;
+  margin: 0 0 4px;
+}
+
+.panel-heading p {
+  font-size: 14px;
+  color: #58738a;
+  margin: 0;
+}
+
+.api-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #176653;
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #23836d;
+  border-radius: 50%;
+}
+
+.api-status.offline {
+  color: #b43d32;
+}
+
+.api-status.offline .status-dot {
+  background: #b43d32;
+}
+
+/* Error message */
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff0ed;
+  color: #a42f26;
+  border: 1px solid #f0b8b0;
+  border-radius: 5px;
+  padding: 9px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.refresh-icon {
+  margin-left: auto;
+  animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Device cards */
+
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.device-card {
+  background: white;
+  border: 1px solid #cbdce7;
+  border-top: 4px solid #8298a7;
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.device-card.receiving_data {
+  border-top-color: #238b70;
+}
+
+.device-card.no_recent_data {
+  border-top-color: #c58a1c;
+}
+
+.device-card.waiting_for_data {
+  border-top-color: #8298a7;
+}
+
+.device-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.device-header h3 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.status-badge {
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-badge.receiving_data {
+  background: #e0f4ed;
+  color: #146951;
+}
+
+.status-badge.no_recent_data {
+  background: #fff0d7;
+  color: #89540c;
+}
+
+.status-badge.waiting_for_data {
+  background: #edf2f6;
+  color: #526b80;
+}
+
+/* Flow and battery */
+
+.device-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 16px;
+  margin-bottom: 12px;
+}
+
+.device-metrics span {
+  display: block;
+  color: #58738a;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.device-metrics strong {
+  display: inline-block;
+  font-size: 27px;
+  color: #172f40;
+  line-height: 1.1;
+}
+
+.device-metrics small {
+  color: #58738a;
+  font-size: 12px;
+  margin-left: 5px;
+}
+
+/* Last update */
+
+.device-update {
+  border-top: 1px solid #d8e3ea;
+  padding-top: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.device-update span {
+  color: #58738a;
+  font-size: 12px;
+}
+
+.device-update strong {
+  font-size: 12px;
+  color: #20394c;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .dashboard {
+    padding: 15px;
+  }
+
+  .device-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .panel-heading h2 {
+    font-size: 21px;
+  }
+}
+.scenario-message {
+  color: #526e84;
+  font-size: 13px;
+  margin: 8px 0 0;
+  line-height: 1.4;
+}

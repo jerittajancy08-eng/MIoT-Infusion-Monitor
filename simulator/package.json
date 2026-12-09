@@ -1,0 +1,8 @@
+{
+    "name": "miot-device-simulator",
+    "version": "1.0.0",
+    "main": "deviceSimulator.js",
+    "scripts": {
+        "start": "node deviceSimulator.js"
+    }
+}
