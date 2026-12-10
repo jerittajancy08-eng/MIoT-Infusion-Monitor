@@ -117,8 +117,10 @@ function App() {
           <span>Flow rate</span>
           <div>
             <strong>
-              {device.flowRateMlPerHour ?? '—'}
-            </strong>
+  {device.flowRateMlPerHour !== null
+    ? Number(device.flowRateMlPerHour).toFixed(1)
+    : '—'}
+</strong>
 
             {device.flowRateMlPerHour !== null && (
               <small>mL/h</small>
