@@ -190,7 +190,7 @@ Returns the latest readings and dynamically calculated status of both devices.
 
 ## Demo Recordings
 
-[▶ Watch API Failure and Recovery Demo](https://github.com/jerittajancy08-eng/MIoT-Infusion-Monitor/releases/tag/v1.0.0)
+[▶ Watch Pause and resume Demo & API Failure and Recovery Demo](https://github.com/jerittajancy08-eng/MIoT-Infusion-Monitor/releases/tag/v1.0.0)
 Both demonstration videos are available in the [v1.0.0 GitHub Release](https://github.com/jerittajancy08-eng/MIoT-Infusion-Monitor/releases/tag/v1.0.0).
 
 1. **Device Pause and Resume:** Demonstrates independent device pausing, stale status detection, and recovery with fresh telemetry.
