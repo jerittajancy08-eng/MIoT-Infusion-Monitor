@@ -177,7 +177,7 @@ Returns the latest readings and dynamically calculated status of both devices.
 
 ## Demo Recording
 
-[Watch API Failure and Recovery Demo](screenshots/recordings/04-api-failure-recovery.mp4)
+[▶ Watch API Failure and Recovery Demo](https://github.com/jerittajancy08-eng/MIoT-Infusion-Monitor/releases/tag/v1.0.0)
 
 ## Testing and Validation
 
