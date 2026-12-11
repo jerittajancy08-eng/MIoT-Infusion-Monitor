@@ -61,6 +61,15 @@ MIoT-Infusion-Monitor/
 │   │   └── index.css
 │   └── package.json
 │
+├── screenshots/
+│   ├── 01-startup.png
+│   ├── 02-normal.png
+│   ├── 03-device-paused.png
+│   ├── 04-api-recovery.png
+│   └── recordings/
+│       ├── 04-api-failure-recovery.mp4
+│       └── 05-device-pause-resume.mp4
+│
 ├── README.md
 └── .gitignore
 ```
@@ -164,20 +173,68 @@ Returns the latest readings and dynamically calculated status of both devices.
 ## Screenshots
 
 ### 1. Startup
+
 ![Startup](screenshots/01-startup.png)
 
 ### 2. Normal Monitoring
+
 ![Normal Monitoring](screenshots/02-normal.png)
 
 ### 3. Device Paused
+
 ![Device Paused](screenshots/03-device-paused.png)
 
 ### 4. API Recovery
+
 ![API Recovery](screenshots/04-api-recovery.png)
 
-## Demo Recording
+## Demo Recordings
 
 [▶ Watch API Failure and Recovery Demo](https://github.com/jerittajancy08-eng/MIoT-Infusion-Monitor/releases/tag/v1.0.0)
+Both demonstration videos are available in the [v1.0.0 GitHub Release](https://github.com/jerittajancy08-eng/MIoT-Infusion-Monitor/releases/tag/v1.0.0).
+
+1. **Device Pause and Resume:** Demonstrates independent device pausing, stale status detection, and recovery with fresh telemetry.
+2. **API Failure and Recovery:** Demonstrates backend disconnection, retention of previous readings, and automatic reconnection.
+
+## Sample API Requests
+
+Start the backend at `http://localhost:5000` before running these PowerShell examples.
+
+### 1. Submit Valid Telemetry
+
+```powershell
+$body = @{
+    deviceId = "INF-001"
+    recordedAt = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+    flowRateMlPerHour = 25.5
+    batteryPercent = 82
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://localhost:5000/api/telemetry" -Method Post -ContentType "application/json" -Body $body
+```
+
+Expected response: `accepted: True` for a newer reading.
+
+### 2. Retrieve Device Readings
+
+```powershell
+Invoke-RestMethod -Uri "http://localhost:5000/api/devices" -Method Get
+```
+
+### 3. Invalid Telemetry Example
+
+```powershell
+$body = @{
+    deviceId = "INF-001"
+    recordedAt = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
+    flowRateMlPerHour = 25.5
+    batteryPercent = 150
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://localhost:5000/api/telemetry" -Method Post -ContentType "application/json" -Body $body
+```
+
+Expected response: HTTP 400 with a validation error.
 
 ## Testing and Validation
 
@@ -191,6 +248,7 @@ The following scenarios were tested:
 - Duplicate timestamp rejection.
 - Older timestamp rejection.
 - Device stale-status detection.
+- Device pause and resume.
 - Backend API failure handling.
 - Automatic API recovery.
 
